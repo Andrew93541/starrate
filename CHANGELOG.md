@@ -2,6 +2,13 @@
 
 All notable changes to the **STARRATE (Case Study No. 57)** project are documented in this file.
 
+## [0.7.0] — Stage 8: Academic Documentation and Viva Preparation (2026-12-06)
+
+### Added
+- Replaced template `README.md` with complete academic documentation under exact title **Case Study No. 57 – STARRATE – REUSABLE STAR-RATING COMPONENT FOR A PRODUCT-REVIEW SECTION**.
+- Documented system architecture, component responsibilities, props vs. state, lifting state up, what breaks when `StarRating` stores selected state locally, functional state updates (`setValue(v => v + 1)`), all 3 analytical questions, React Developer Tools inspection guide, screenshots checklist, setup/build/testing commands, 3-minute demonstration script, and 18 viva Q&As.
+- Initialized `docs/screenshots/` directory for Stage 9 evidence capture.
+
 ## [0.6.0] — Stage 7: Functional and Edge-Case Testing (2026-12-06)
 
 ### Added
