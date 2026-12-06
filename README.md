@@ -30,7 +30,8 @@ starrate/
 ├── public/
 │   └── favicon.svg                   # Local vector star icon
 ├── docs/
-│   └── screenshots/                  # UI & React DevTools evidence directory
+│   └── screenshots/
+│       └── README.md                 # Screenshot capture checklist & honest status note
 └── src/
     ├── main.jsx                      # React root mount
     ├── index.css                     # Design tokens, typography, reduced-motion rules
@@ -50,7 +51,8 @@ starrate/
         ├── StarRating.test.jsx       # 13 unit & component tests for StarRating
         ├── ReviewForm.test.jsx       # 4 state-lifting & form-validation tests
         ├── App.test.jsx              # 4 catalog integration & state-isolation tests
-        └── Stage7EdgeCases.test.jsx  # 8 end-to-end 12-scenario & boundary/XSS tests
+        ├── Stage7EdgeCases.test.jsx  # 8 end-to-end 12-scenario & boundary/XSS tests
+        └── ReactFiberInspection.test.jsx # 1 live React 19 Fiber props & hooks check
 ```
 
 ---
@@ -253,11 +255,12 @@ npm test
 npm run test:watch
 ```
 
-### Automated Test Suites (29 Tests Across 4 Files)
+### Automated Test Suites (30 Tests Across 5 Files)
 - **`src/test/StarRating.test.jsx` (13 tests):** Default props, controlled `value` ownership, local hover preview & mouse-leave restore, click selection, clear-on-second-click, keyboard `Tab`/`Enter`/`Space`, read-only lock, 5 half-star rounding cases, custom `max`, and invalid prop clamping.
 - **`src/test/ReviewForm.test.jsx` (4 tests):** Initial disabled state, lifted state synchronization, 20-character trimmed comment validation, submit gating, and confirmation card + reset.
 - **`src/test/App.test.jsx` (4 tests):** Header & two furniture cards (`4.5` and `3.5` half-stars), non-interactive read-only cards, strict state isolation from `ReviewForm`, and switching reviewed furniture items.
 - **`src/test/Stage7EdgeCases.test.jsx` (8 tests):** End-to-end verification of all 12 mandatory scenarios, programmatic `submit` blocking when invalid, malformed prop resilience (`NaN`, `null`, `Infinity`, strings), and XSS/HTML escaping in submitted comments.
+- **`src/test/ReactFiberInspection.test.jsx` (1 test):** Walks the committed React 19 Fiber tree (`fiberRoot.current`) to verify live `memoizedProps` and `useState` hook values across hover, mouse-leave, click, and second-click clear.
 
 ---
 
@@ -267,7 +270,7 @@ npm run test:watch
 2. **Demonstrate Local Hover vs. Lifted Selection (45s):** Open **React DevTools → Components**. Hover across stars 1 to 5 in `ReviewForm`: show that `StarRating`'s local `hoverValue` hook updates while `ReviewForm`'s `rating` stays `0` and text still reads `"No rating selected"`. Move the mouse away to show it restores `0`.
 3. **Select & Clear Rating + Keyboard Support (45s):** Click Star 4 (`"4 out of 5"` appears; `ReviewForm` state becomes `4`). Click Star 4 a second time to show it clears back to `"No rating selected"`. Press `Tab` to focus `"Rate 5 out of 5"` (showing the `:focus-visible` ring and `aria-label`) and press `Enter` to select `5 out of 5`.
 4. **Demonstrate 20-Character Validation & Submission (45s):** Show that **Submit Review** is still disabled. Type a 15-character comment (`"Nice oak chair."`)—button stays disabled (`"5 more characters needed"`). Expand to `"Solid white oak frame and supportive cushions!"` (`>= 20` characters)—button enables. Click **Submit Review**: point out the green confirmation card, the reset form, and that both catalog product card averages (`4.5` and `3.5`) remain untouched.
-5. **Run Test Suite (15s):** Run `npm test` in the terminal to show all **29 automated tests** passing in ~1.3 seconds.
+5. **Run Test Suite (15s):** Run `npm test` in the terminal to show all **30 automated tests** passing in ~1.4 seconds.
 
 ---
 

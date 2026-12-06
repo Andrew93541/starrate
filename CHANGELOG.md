@@ -2,6 +2,13 @@
 
 All notable changes to the **STARRATE (Case Study No. 57)** project are documented in this file.
 
+## [0.8.0] — Stage 9: Evidence and Final Quality Checks (2026-12-06)
+
+### Added
+- Added `src/test/ReactFiberInspection.test.jsx` inspecting live committed React 19 Fiber nodes (`fiberRoot.current`) to verify `StarRating` props (`value`, `readOnly`, `onChange`) and local hook state (`hoverValue`) alongside `ReviewForm` lifted state (`rating`) across hover, mouse-leave, click, and clear transitions.
+- Added `docs/screenshots/README.md` documenting the exact 6-image viva screenshot capture guide and honest Chrome DevTools MCP `DevToolsActivePort` environment note (zero fabricated screenshots).
+- Verified production build (`vite build`), all 30 tests across 5 suites, `oxlint`, `npm audit` (`0` vulnerabilities), debug-code scan, secrets scan, and file path integrity.
+
 ## [0.7.0] — Stage 8: Academic Documentation and Viva Preparation (2026-12-06)
 
 ### Added
