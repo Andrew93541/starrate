@@ -17,11 +17,16 @@ function ReviewForm({
   const commentInputId = useId()
   const commentHelpId = useId()
 
+  const safeMaxStars =
+    typeof maxStars === 'number' && Number.isFinite(maxStars) && maxStars >= 1
+      ? Math.floor(maxStars)
+      : 5
+
   const trimmedComment = comment.trim()
   const characterCount = trimmedComment.length
   const remainingCharacters = Math.max(MIN_COMMENT_LENGTH - characterCount, 0)
 
-  const isRatingSelected = rating >= 1 && rating <= maxStars
+  const isRatingSelected = rating >= 1 && rating <= safeMaxStars
   const isCommentValid = characterCount >= MIN_COMMENT_LENGTH
   const isSubmitEnabled = isRatingSelected && isCommentValid
 
@@ -36,7 +41,7 @@ function ReviewForm({
       id: nextCount,
       productName,
       rating,
-      maxStars,
+      maxStars: safeMaxStars,
       comment: trimmedComment,
     }
 
@@ -65,7 +70,11 @@ function ReviewForm({
         <div className="review-form__field">
           <span className="review-form__label">Your Rating</span>
           <div className="review-form__rating-row">
-            <StarRating max={maxStars} value={rating} onChange={setRating} />
+            <StarRating
+              max={safeMaxStars}
+              value={rating}
+              onChange={setRating}
+            />
             <p
               className={[
                 'review-form__rating-text',
@@ -77,7 +86,7 @@ function ReviewForm({
               aria-live="polite"
             >
               {isRatingSelected
-                ? `${rating} out of ${maxStars}`
+                ? `${rating} out of ${safeMaxStars}`
                 : 'No rating selected'}
             </p>
           </div>

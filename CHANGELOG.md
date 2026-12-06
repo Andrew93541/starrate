@@ -2,6 +2,12 @@
 
 All notable changes to the **STARRATE (Case Study No. 57)** project are documented in this file.
 
+## [0.6.0] — Stage 7: Functional and Edge-Case Testing (2026-12-06)
+
+### Added
+- Added comprehensive 12-scenario functional, boundary, keyboard, and security edge-case suite (`src/test/Stage7EdgeCases.test.jsx`), bringing total automated coverage to 29 passing tests across 4 test files.
+- Hardened `StarRating` hover clamping when `max` shrinks dynamically, `ReviewForm` against invalid `maxStars` values, and `ProductCard` against `NaN`/missing/negative `averageRating` and `reviewCount` values.
+
 ## [0.5.0] — Stage 6: Styling and Responsive Design (2026-12-06)
 
 ### Added

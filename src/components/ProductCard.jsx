@@ -75,7 +75,18 @@ function FurnitureIllustration({ type }) {
 }
 
 function ProductCard({ product, isSelected = false, onSelectProduct }) {
-  const roundedHalfStar = (Math.round(product.averageRating * 2) / 2).toFixed(1)
+  const safeAverage =
+    typeof product?.averageRating === 'number' &&
+    Number.isFinite(product.averageRating)
+      ? Math.min(Math.max(product.averageRating, 0), 5)
+      : 0
+  const safeReviewCount =
+    typeof product?.reviewCount === 'number' &&
+    Number.isFinite(product.reviewCount) &&
+    product.reviewCount >= 0
+      ? Math.floor(product.reviewCount)
+      : 0
+  const roundedHalfStar = (Math.round(safeAverage * 2) / 2).toFixed(1)
 
   return (
     <article
@@ -105,10 +116,10 @@ function ProductCard({ product, isSelected = false, onSelectProduct }) {
           className="product-card__rating-box"
           data-testid={`product-rating-${product.id}`}
         >
-          <StarRating value={product.averageRating} readOnly />
+          <StarRating value={safeAverage} readOnly />
           <span className="product-card__average-text">
-            <strong>{roundedHalfStar}</strong> / 5 ({product.averageRating.toFixed(1)} avg •{' '}
-            {product.reviewCount} reviews)
+            <strong>{roundedHalfStar}</strong> / 5 ({safeAverage.toFixed(1)} avg •{' '}
+            {safeReviewCount} reviews)
           </span>
         </div>
 

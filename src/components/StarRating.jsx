@@ -96,8 +96,9 @@ function StarRating({ max = 5, value = 0, onChange, readOnly = false }) {
   }
 
   const selectedWholeRating = Math.round(safeValue)
-  const isHovering = hoverValue > 0
-  const activeDisplayValue = isHovering ? hoverValue : selectedWholeRating
+  const clampedHoverValue = Math.min(hoverValue, safeMax)
+  const isHovering = clampedHoverValue > 0
+  const activeDisplayValue = isHovering ? clampedHoverValue : selectedWholeRating
 
   const handleStarClick = (starNumber) => {
     const nextRating = selectedWholeRating === starNumber ? 0 : starNumber
@@ -133,13 +134,15 @@ function StarRating({ max = 5, value = 0, onChange, readOnly = false }) {
             aria-label={`Rate ${starNumber} out of ${safeMax}`}
             aria-pressed={isSelected}
             data-fill={fillState}
-            data-preview={isHovering && starNumber <= hoverValue ? 'true' : 'false'}
+            data-preview={
+              isHovering && starNumber <= clampedHoverValue ? 'true' : 'false'
+            }
             onMouseEnter={() => setHoverValue(starNumber)}
             onClick={() => handleStarClick(starNumber)}
           >
             <StarIcon
               fillState={fillState}
-              isPreview={isHovering && starNumber <= hoverValue}
+              isPreview={isHovering && starNumber <= clampedHoverValue}
             />
           </button>
         )
