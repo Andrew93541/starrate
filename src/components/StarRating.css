@@ -1,0 +1,77 @@
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.star-rating__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.star-rating__button:hover {
+  transform: scale(1.08);
+  background-color: rgba(217, 119, 6, 0.08);
+}
+
+.star-rating__button:focus-visible {
+  outline: 3px solid #6b4423;
+  outline-offset: 2px;
+  background-color: rgba(107, 68, 35, 0.08);
+}
+
+.star-rating__button--selected {
+  border-color: rgba(180, 83, 9, 0.35);
+  background-color: rgba(217, 119, 6, 0.1);
+}
+
+.star-rating__readonly-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem;
+}
+
+.star-rating__svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: block;
+}
+
+.star-rating--readonly .star-rating__svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.star-rating__track {
+  fill: #ede7dc;
+}
+
+.star-rating__fill {
+  fill: #d97706;
+  transition: fill 120ms ease;
+}
+
+.star-rating__svg--preview .star-rating__fill {
+  fill: #f59e0b;
+}
+
+.star-rating__outline {
+  fill: none;
+  stroke: #8c7a65;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.star-rating__svg--full .star-rating__outline,
+.star-rating__svg--half .star-rating__outline {
+  stroke: #92400e;
+}

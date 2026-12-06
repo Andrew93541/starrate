@@ -11,8 +11,8 @@
 | Stage | Description | Status | Verification Summary |
 | :--- | :--- | :--- | :--- |
 | **Stage 1** | Requirements and repository inspection | **Completed & Approved** | Inspected empty workspace, verified Node/npm, approved architecture & 10-stage plan. |
-| **Stage 2** | Project setup | **Completed (Pending Approval)** | Scaffolded Vite + React JS in `starrate/`, configured Vitest + RTL + `oxlint`, verified dev server, build, lint & smoke test. |
-| **Stage 3** | Core `StarRating` component | Pending | Interactive & read-only modes, local hover state, clear-on-reclick, accessible buttons, nearest-half-star SVG rendering, component tests. |
+| **Stage 2** | Project setup | **Completed & Approved** | Scaffolded Vite + React JS in `starrate/`, configured Vitest + RTL + `oxlint`, verified dev server, build, lint & smoke test. |
+| **Stage 3** | Core `StarRating` component | **Completed (Pending Approval)** | Implemented `StarRating` (`max`, `value`, `onChange`, `readOnly`), local hover state, clear-on-reclick, accessible buttons, nearest-half-star SVG rendering, and 13 passing component tests. |
 | **Stage 4** | `ReviewForm` and state lifting | Pending | Parent-owned rating & comment state, 20-char trimmed validation, rating text, submit gating, confirmation card, tests. |
 | **Stage 5** | Product cards and integration | Pending | Two furniture `ProductCard`s with distinct read-only half-star averages, form isolation & integration tests. |
 | **Stage 6** | Styling and responsive design | Pending | Furniture-store visual theme, mobile/tablet/desktop layouts, hover/focus/selected/disabled states, contrast check. |

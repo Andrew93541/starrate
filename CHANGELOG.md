@@ -2,6 +2,17 @@
 
 All notable changes to the **STARRATE (Case Study No. 57)** project are documented in this file.
 
+## [0.2.0] — Stage 3: Core StarRating Component (2026-12-06)
+
+### Added
+- Created reusable `StarRating` component (`src/components/StarRating.jsx`) supporting `max` (default `5`), `value`, `onChange`, and `readOnly` (default `false`).
+- Implemented child-local hover preview state (`hoverValue`) without duplicating parent-owned selected `value`.
+- Implemented clear-on-second-click behaviour (`selectedWholeRating === starNumber ? 0 : starNumber`).
+- Rendered accessible `<button type="button">` star controls with `aria-label="Rate X out of Y"`, `aria-pressed`, and full keyboard (`Tab`, `Enter`, `Space`) support in interactive mode.
+- Implemented non-interactive read-only mode (`role="img"`) with nearest-half-star rounding (`Math.round(value * 2) / 2`) and crisp geometric half-star SVG polygons.
+- Added defensive prop normalization for `max` and `value` edge cases (`NaN`, negative, out-of-range, omitted `onChange`).
+- Added base styles (`src/components/StarRating.css`) and 13 focused unit/component tests (`src/test/StarRating.test.jsx`).
+
 ## [0.1.0] — Stage 2: Project Setup (2026-12-06)
 
 ### Added
