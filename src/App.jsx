@@ -15,11 +15,11 @@ function App() {
       <header className="site-header">
         <div className="site-header__inner">
           <div className="site-header__brand">
-            <span className="site-header__badge">Crafted Living Studio</span>
+            <span className="site-header__badge">Crafted Living Furniture Studio</span>
             <h1 className="site-header__title">STARRATE</h1>
           </div>
           <p className="site-header__tagline">
-            Reusable Star-Rating Component for a Furniture Product-Review Section
+            Artisan solid-wood furniture &amp; verified customer craftsmanship reviews
           </p>
         </div>
       </header>
@@ -30,10 +30,11 @@ function App() {
           aria-labelledby="catalog-heading"
         >
           <div className="section-heading">
+            <span className="section-heading__eyebrow">Showroom Averages</span>
             <h2 id="catalog-heading">Featured Furniture Collection</h2>
             <p>
-              Average store ratings below use <code>StarRating</code> in{' '}
-              <code>readOnly</code> mode rounded to the nearest half-star.
+              Product cards render <code>StarRating</code> in{' '}
+              <code>readOnly</code> mode rounded to the nearest half-star. Select an item to write a review.
             </p>
           </div>
 
@@ -59,6 +60,15 @@ function App() {
           />
         </section>
       </main>
+
+      <footer className="site-footer">
+        <div className="site-footer__inner">
+          <span>
+            <strong>STARRATE</strong> • Case Study No. 57 — Reusable Star-Rating Component
+          </span>
+          <span>MCA Semester I • Full Stack Development I</span>
+        </div>
+      </footer>
     </div>
   )
 }

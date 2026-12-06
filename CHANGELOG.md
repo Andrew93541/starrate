@@ -2,6 +2,13 @@
 
 All notable changes to the **STARRATE (Case Study No. 57)** project are documented in this file.
 
+## [0.5.0] — Stage 6: Styling and Responsive Design (2026-12-06)
+
+### Added
+- Added Scandinavian furniture-store CSS custom properties (`src/index.css`) with verified WCAG 2.1 AA/AAA contrast ratios (`6.94:1`–`16.81:1` text; `5.19:1`–`7.09:1` star SVG strokes) and `prefers-reduced-motion` support.
+- Built responsive mobile (`<768px`), tablet (`>=768px` 2-column catalog), and desktop (`>=1080px` sticky showroom split) layouts (`src/App.css`, `src/App.jsx`).
+- Refined visible `:hover`, `:active`, `:focus-visible`, `--selected`, and dashed `:disabled` states plus `44×44px` (`2.75rem`) interactive star button tap targets (`StarRating.css`, `ReviewForm.css`, `ProductCard.css`).
+
 ## [0.4.0] — Stage 5: Product Cards and Integration (2026-12-06)
 
 ### Added
