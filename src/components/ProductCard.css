@@ -1,0 +1,136 @@
+.product-card {
+  background-color: #ffffff;
+  border: 1.5px solid #e6dfd5;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.product-card--selected {
+  border-color: #6b4423;
+  box-shadow: 0 6px 18px rgba(107, 68, 35, 0.1);
+}
+
+.product-card__media {
+  position: relative;
+  background: linear-gradient(180deg, #f6f2eb 0%, #efe9de 100%);
+  padding: 1.25rem 1rem 0.85rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #e6dfd5;
+}
+
+.product-card__svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  display: block;
+}
+
+.product-card__category {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #54341a;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #dfd6c8;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.product-card__body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.product-card__top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.product-card__title {
+  margin: 0;
+  font-size: 1.125rem;
+  color: #1f1d1a;
+}
+
+.product-card__price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #6b4423;
+  white-space: nowrap;
+}
+
+.product-card__material {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6b6257;
+}
+
+.product-card__description {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4a443c;
+  flex: 1;
+}
+
+.product-card__rating-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  background-color: #faf8f5;
+  border: 1px solid #ebe4d8;
+  border-radius: 0.625rem;
+}
+
+.product-card__average-text {
+  font-size: 0.84rem;
+  color: #4a443c;
+}
+
+.product-card__select-btn {
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid #6b4423;
+  background-color: transparent;
+  color: #6b4423;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.product-card__select-btn:hover {
+  background-color: rgba(107, 68, 35, 0.08);
+}
+
+.product-card__select-btn:focus-visible {
+  outline: 3px solid #6b4423;
+  outline-offset: 2px;
+}
+
+.product-card__select-btn--active {
+  background-color: #6b4423;
+  color: #ffffff;
+}
+
+.product-card__select-btn--active:hover {
+  background-color: #54341a;
+}

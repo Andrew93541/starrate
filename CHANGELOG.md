@@ -2,6 +2,14 @@
 
 All notable changes to the **STARRATE (Case Study No. 57)** project are documented in this file.
 
+## [0.4.0] — Stage 5: Product Cards and Integration (2026-12-06)
+
+### Added
+- Created static furniture product catalog (`src/data/products.js`) featuring *Nordic Oak Lounge Chair* (`4.4` raw -> `4.5` half-star average) and *Walnut Minimalist Coffee Table* (`3.6` raw -> `3.5` half-star average).
+- Implemented `ProductCard` (`src/components/ProductCard.jsx`, `src/components/ProductCard.css`) using `StarRating` in `readOnly` mode alongside bespoke local inline SVG furniture illustrations.
+- Integrated `STARRATE` header, two `ProductCard` components, and `ReviewForm` inside `src/App.jsx`.
+- Expanded `src/test/App.test.jsx` with integration tests verifying half-star averages, non-interactive read-only behaviour, and strict isolation between interactive form rating changes and product card average ratings.
+
 ## [0.3.0] — Stage 4: ReviewForm and State Lifting (2026-12-06)
 
 ### Added

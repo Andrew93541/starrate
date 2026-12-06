@@ -13,8 +13,8 @@
 | **Stage 1** | Requirements and repository inspection | **Completed & Approved** | Inspected empty workspace, verified Node/npm, approved architecture & 10-stage plan. |
 | **Stage 2** | Project setup | **Completed & Approved** | Scaffolded Vite + React JS in `starrate/`, configured Vitest + RTL + `oxlint`, verified dev server, build, lint & smoke test. |
 | **Stage 3** | Core `StarRating` component | **Completed & Approved** | Implemented `StarRating` (`max`, `value`, `onChange`, `readOnly`), local hover state, clear-on-reclick, accessible buttons, nearest-half-star SVG rendering, and 13 passing component tests. |
-| **Stage 4** | `ReviewForm` and state lifting | **Completed (Pending Approval)** | Implemented `ReviewForm` owning `rating` and `comment` state, `"X out of 5"` text, 20-char trimmed validation, submit button gating, submission confirmation card, and 4 passing component tests. |
-| **Stage 5** | Product cards and integration | Pending | Two furniture `ProductCard`s with distinct read-only half-star averages, form isolation & integration tests. |
+| **Stage 4** | `ReviewForm` and state lifting | **Completed & Approved** | Implemented `ReviewForm` owning `rating` and `comment` state, `"X out of 5"` text, 20-char trimmed validation, submit button gating, submission confirmation card, and 4 passing component tests. |
+| **Stage 5** | Product cards and integration | **Completed (Pending Approval)** | Created static furniture catalog (`products.js`), implemented `ProductCard` with read-only nearest-half-star `StarRating` (`4.5` & `3.5`), integrated with `ReviewForm` in `App.jsx`, and verified read-only immutability and state isolation (21 passing tests). |
 | **Stage 6** | Styling and responsive design | Pending | Furniture-store visual theme, mobile/tablet/desktop layouts, hover/focus/selected/disabled states, contrast check. |
 | **Stage 7** | Functional and edge-case testing | Pending | Complete 12-scenario test verification and defect resolution. |
 | **Stage 8** | Academic documentation and viva prep | Pending | Comprehensive `README.md` with exact assignment title, analytical answers, demo script, and 15+ viva Q&As. |
