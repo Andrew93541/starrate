@@ -2,6 +2,16 @@
 
 All notable changes to the **STARRATE (Case Study No. 57)** project are documented in this file.
 
+## [0.3.0] — Stage 4: ReviewForm and State Lifting (2026-12-06)
+
+### Added
+- Created `ReviewForm` component (`src/components/ReviewForm.jsx`) owning lifted `rating` (`useState(0)`) and `comment` (`useState('')`) state.
+- Displayed live selected rating text (`"X out of 5"` when selected, `"No rating selected"` when `0`).
+- Implemented live character counter and 20-character trimmed minimum validation (`comment.trim().length >= 20`).
+- Kept `Submit Review` button disabled until both rating (`>= 1`) and comment (`>= 20` trimmed characters) are valid.
+- Added submitted review confirmation section displaying a read-only `StarRating`, rating score, review badge (`setSubmissionCount((prevCount) => prevCount + 1)`), and review text, followed by clean form reset.
+- Added styles (`src/components/ReviewForm.css`) and validation/state-lifting tests (`src/test/ReviewForm.test.jsx`).
+
 ## [0.2.0] — Stage 3: Core StarRating Component (2026-12-06)
 
 ### Added
