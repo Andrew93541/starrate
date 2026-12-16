@@ -2,7 +2,7 @@
   "name": "starrate",
   "description": "Case Study No. 57 — STARRATE: Reusable Star-Rating Component for a Product-Review Section (MCA Semester I Full Stack Development I)",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

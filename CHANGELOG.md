@@ -2,6 +2,14 @@
 
 All notable changes to the **STARRATE (Case Study No. 57)** project are documented in this file.
 
+## [1.1.0] — Per-Card Customer Reviews Feed (2026-12-16)
+
+### Added
+- Seeded realistic initial customer reviews for both furniture items in `src/data/products.js`.
+- Created `ProductReviewsList` (`src/components/ProductReviewsList.jsx` and `src/components/ProductReviewsList.css`) displaying per-product customer reviews with read-only `StarRating`, `"New Review"` badges, and live-count product filter tabs.
+- Connected `reviewsByProduct` state in `src/App.jsx` via functional state updates so newly submitted reviews immediately appear in that card's review feed and persist when switching between cards.
+- Added integration test coverage in `src/test/App.test.jsx` (31 total passing tests).
+
 ## [1.0.0] — Stage 10: Final Handover & GitHub Submission Readiness (2026-12-06)
 
 ### Changed

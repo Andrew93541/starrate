@@ -134,4 +134,62 @@ describe('App integration: ProductCards and ReviewForm', () => {
       })
     ).toBeInTheDocument()
   })
+
+  it('displays per-card customer reviews, prepends newly submitted reviews, and preserves them across card switches', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const reviewsSection = screen.getByRole('region', {
+      name: /customer reviews for nordic oak lounge chair/i,
+    })
+    expect(reviewsSection).toHaveTextContent('Ananya Sharma')
+    expect(reviewsSection).toHaveTextContent('Rohan Mehta')
+
+    // Submit a new 5-star review for Nordic Oak Lounge Chair
+    await user.click(screen.getByRole('button', { name: 'Rate 5 out of 5' }))
+    await user.type(
+      screen.getByLabelText(/your written review/i),
+      'Heirloom oak craftsmanship that fits our reading corner wonderfully!'
+    )
+    await user.click(screen.getByRole('button', { name: /submit review/i }))
+
+    expect(reviewsSection).toHaveTextContent('You (Verified Reviewer)')
+    expect(reviewsSection).toHaveTextContent('New Review')
+    expect(reviewsSection).toHaveTextContent(
+      'Heirloom oak craftsmanship that fits our reading corner wonderfully!'
+    )
+
+    // Switch to Walnut Minimalist Coffee Table via review filter tabs
+    const filterGroup = screen.getByRole('group', {
+      name: /filter reviews by furniture product/i,
+    })
+    await user.click(
+      within(filterGroup).getByRole('button', {
+        name: /walnut minimalist coffee table/i,
+      })
+    )
+
+    const tableReviewsSection = screen.getByRole('region', {
+      name: /customer reviews for walnut minimalist coffee table/i,
+    })
+    expect(tableReviewsSection).toHaveTextContent('Priya Nair')
+    expect(tableReviewsSection).toHaveTextContent('Vikram Desai')
+    expect(tableReviewsSection).not.toHaveTextContent(
+      'Heirloom oak craftsmanship that fits our reading corner wonderfully!'
+    )
+
+    // Switch back to Nordic Oak Lounge Chair -> submitted review is still preserved!
+    await user.click(
+      within(filterGroup).getByRole('button', {
+        name: /nordic oak lounge chair/i,
+      })
+    )
+    expect(
+      screen.getByRole('region', {
+        name: /customer reviews for nordic oak lounge chair/i,
+      })
+    ).toHaveTextContent(
+      'Heirloom oak craftsmanship that fits our reading corner wonderfully!'
+    )
+  })
 })

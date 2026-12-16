@@ -52,9 +52,9 @@ describe('React Fiber Props & Hook State Verification (DevTools Equivalent)', ()
       return { readOnlyFibers, interactiveFiber, formFiber }
     }
 
-    // 1. Initial tree: 2 read-only ProductCard StarRatings + 1 interactive StarRating in ReviewForm
+    // 1. Initial tree: 2 read-only ProductCard StarRatings + 2 read-only Customer Review StarRatings + 1 interactive StarRating in ReviewForm
     let snap = getSnapshot()
-    expect(snap.readOnlyFibers).toHaveLength(2)
+    expect(snap.readOnlyFibers).toHaveLength(4)
     expect(snap.readOnlyFibers[0].memoizedProps).toMatchObject({
       value: 4.4,
       readOnly: true,
