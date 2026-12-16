@@ -2,9 +2,10 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from '../App'
+import { REVIEWS_STORAGE_KEY } from '../utils/reviewsStorage'
 
-describe('App integration: ProductCards and ReviewForm', () => {
-  it('renders STARRATE header and two furniture product cards with different half-star averages', () => {
+describe('App integration: ProductCards, ReviewForm, real counts & localStorage', () => {
+  it('renders STARRATE header and furniture cards with real review counts and half-star averages', () => {
     render(<App />)
 
     expect(
@@ -18,7 +19,8 @@ describe('App integration: ProductCards and ReviewForm', () => {
       name: 'Walnut Minimalist Coffee Table',
     })
 
-    // 4.4 raw average -> 4.5 nearest half-star
+    // Chair has 3 real initial reviews [5, 4, 4] -> 4.33 avg -> 4.5 nearest half-star
+    expect(chairCard).toHaveTextContent('4.5 / 5 (4.3 avg • 3 reviews)')
     expect(
       within(chairCard).getByRole('img', { name: 'Rated 4.5 out of 5 stars' })
     ).toBeInTheDocument()
@@ -31,7 +33,8 @@ describe('App integration: ProductCards and ReviewForm', () => {
       'half'
     )
 
-    // 3.6 raw average -> 3.5 nearest half-star
+    // Table has 3 real initial reviews [4, 4, 3] -> 3.67 avg -> 3.5 nearest half-star
+    expect(tableCard).toHaveTextContent('3.5 / 5 (3.7 avg • 3 reviews)')
     expect(
       within(tableCard).getByRole('img', { name: 'Rated 3.5 out of 5 stars' })
     ).toBeInTheDocument()
@@ -58,7 +61,6 @@ describe('App integration: ProductCards and ReviewForm', () => {
       'product-rating-walnut-coffee-table'
     )
 
-    // Product card rating boxes contain zero interactive buttons
     expect(within(chairRatingBox).queryAllByRole('button')).toHaveLength(0)
     expect(within(tableRatingBox).queryAllByRole('button')).toHaveLength(0)
 
@@ -68,7 +70,6 @@ describe('App integration: ProductCards and ReviewForm', () => {
     await user.hover(chairRatingImg)
     await user.click(chairRatingImg)
 
-    // Rating remains 4.5 out of 5
     expect(
       within(chairRatingBox).getByRole('img', {
         name: 'Rated 4.5 out of 5 stars',
@@ -76,41 +77,41 @@ describe('App integration: ProductCards and ReviewForm', () => {
     ).toBeInTheDocument()
   })
 
-  it('keeps product card averages unchanged when hovering, selecting, clearing, or submitting in ReviewForm', async () => {
+  it('keeps card averages isolated during draft form changes and updates real count + average upon submission', async () => {
     const user = userEvent.setup()
     render(<App />)
 
+    const chairCard = screen.getByRole('article', {
+      name: 'Nordic Oak Lounge Chair',
+    })
+    const tableCard = screen.getByRole('article', {
+      name: 'Walnut Minimalist Coffee Table',
+    })
     const star1 = screen.getByRole('button', { name: 'Rate 1 out of 5' })
     const star2 = screen.getByRole('button', { name: 'Rate 2 out of 5' })
 
-    // Hover and click interactive form stars
+    // Draft hover & click inside ReviewForm BEFORE submitting does NOT change product cards
     await user.hover(star1)
     await user.click(star2)
     expect(screen.getByTestId('selected-rating-text')).toHaveTextContent(
       '2 out of 5'
     )
+    expect(chairCard).toHaveTextContent('4.5 / 5 (4.3 avg • 3 reviews)')
+    expect(tableCard).toHaveTextContent('3.5 / 5 (3.7 avg • 3 reviews)')
 
-    // Both product cards keep their exact original read-only averages
-    expect(
-      screen.getByRole('img', { name: 'Rated 4.5 out of 5 stars' })
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('img', { name: 'Rated 3.5 out of 5 stars' })
-    ).toBeInTheDocument()
-
-    // Submit a 2-star review and verify product card averages still do not mutate
+    // Submit the 2-star review -> Chair real count updates 3 -> 4, real avg (2+5+4+4)/4 = 3.75 -> 4.0 stars
     await user.type(
       screen.getByLabelText(/your written review/i),
       'Comfortable chair overall, though cushion fabric took a week to soften.'
     )
     await user.click(screen.getByRole('button', { name: /submit review/i }))
 
+    expect(chairCard).toHaveTextContent('4.0 / 5 (3.8 avg • 4 reviews)')
     expect(
-      screen.getByRole('img', { name: 'Rated 4.5 out of 5 stars' })
+      within(chairCard).getByRole('img', { name: 'Rated 4 out of 5 stars' })
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole('img', { name: 'Rated 3.5 out of 5 stars' })
-    ).toBeInTheDocument()
+    // Other product cards remain completely unaffected
+    expect(tableCard).toHaveTextContent('3.5 / 5 (3.7 avg • 3 reviews)')
   })
 
   it('allows switching the reviewed furniture item via ProductCard action button', async () => {
@@ -135,17 +136,11 @@ describe('App integration: ProductCards and ReviewForm', () => {
     ).toBeInTheDocument()
   })
 
-  it('displays per-card customer reviews, prepends newly submitted reviews, and preserves them across card switches', async () => {
+  it('persists submitted reviews in localStorage across reloads and supports Reset Saved Reviews', async () => {
     const user = userEvent.setup()
-    render(<App />)
+    const { unmount } = render(<App />)
 
-    const reviewsSection = screen.getByRole('region', {
-      name: /customer reviews for nordic oak lounge chair/i,
-    })
-    expect(reviewsSection).toHaveTextContent('Ananya Sharma')
-    expect(reviewsSection).toHaveTextContent('Rohan Mehta')
-
-    // Submit a new 5-star review for Nordic Oak Lounge Chair
+    // Submit a 5-star review for Nordic Oak Lounge Chair
     await user.click(screen.getByRole('button', { name: 'Rate 5 out of 5' }))
     await user.type(
       screen.getByLabelText(/your written review/i),
@@ -153,63 +148,78 @@ describe('App integration: ProductCards and ReviewForm', () => {
     )
     await user.click(screen.getByRole('button', { name: /submit review/i }))
 
+    expect(window.localStorage.getItem(REVIEWS_STORAGE_KEY)).toBeTruthy()
+
+    // Unmount and remount App to simulate a full browser reload
+    unmount()
+    render(<App />)
+
+    const chairCard = screen.getByRole('article', {
+      name: 'Nordic Oak Lounge Chair',
+    })
+    const reviewsSection = screen.getByRole('region', {
+      name: /customer reviews for nordic oak lounge chair/i,
+    })
+
+    // [5, 5, 4, 4] -> 18 / 4 = 4.5 avg • 4 reviews
+    expect(chairCard).toHaveTextContent('4.5 / 5 (4.5 avg • 4 reviews)')
     expect(reviewsSection).toHaveTextContent('You (Verified Reviewer)')
-    expect(reviewsSection).toHaveTextContent('New Review')
+    expect(reviewsSection).toHaveTextContent('Saved Review')
     expect(reviewsSection).toHaveTextContent(
       'Heirloom oak craftsmanship that fits our reading corner wonderfully!'
     )
 
-    // Switch to Walnut Minimalist Coffee Table via review filter tabs
-    const filterGroup = screen.getByRole('group', {
-      name: /filter reviews by furniture product/i,
-    })
+    // Reset Saved Reviews clears localStorage and restores initial 3 reviews
     await user.click(
-      within(filterGroup).getByRole('button', {
-        name: /walnut minimalist coffee table/i,
-      })
+      screen.getByRole('button', { name: /reset saved reviews/i })
     )
-
-    const tableReviewsSection = screen.getByRole('region', {
-      name: /customer reviews for walnut minimalist coffee table/i,
-    })
-    expect(tableReviewsSection).toHaveTextContent('Priya Nair')
-    expect(tableReviewsSection).toHaveTextContent('Vikram Desai')
-    expect(tableReviewsSection).not.toHaveTextContent(
-      'Heirloom oak craftsmanship that fits our reading corner wonderfully!'
-    )
-
-    // Switch back to Nordic Oak Lounge Chair -> submitted review is still preserved!
-    await user.click(
-      within(filterGroup).getByRole('button', {
-        name: /nordic oak lounge chair/i,
-      })
-    )
-    expect(
-      screen.getByRole('region', {
-        name: /customer reviews for nordic oak lounge chair/i,
-      })
-    ).toHaveTextContent(
-      'Heirloom oak craftsmanship that fits our reading corner wonderfully!'
-    )
+    expect(window.localStorage.getItem(REVIEWS_STORAGE_KEY)).toBeNull()
+    expect(chairCard).toHaveTextContent('4.5 / 5 (4.3 avg • 3 reviews)')
   })
 
-  it('renders all 6 showroom furniture products with accurate nearest-half-star read-only ratings', () => {
+  it('renders all 6 showroom furniture products with exact real review counts and half-star ratings, even if localStorage has corrupted JSON', () => {
+    window.localStorage.setItem(REVIEWS_STORAGE_KEY, '{corrupted-json')
     render(<App />)
 
     const expectedCatalog = [
-      { name: 'Nordic Oak Lounge Chair', aria: 'Rated 4.5 out of 5 stars' },
-      { name: 'Walnut Minimalist Coffee Table', aria: 'Rated 3.5 out of 5 stars' },
-      { name: 'Burma Teak Open Bookshelf', aria: 'Rated 5 out of 5 stars' },
-      { name: 'Cane & Ashwood Sideboard', aria: 'Rated 4 out of 5 stars' },
-      { name: 'Sheesham Platform Bedside Table', aria: 'Rated 3 out of 5 stars' },
-      { name: 'Bentwood Brass Floor Lamp', aria: 'Rated 2.5 out of 5 stars' },
+      {
+        name: 'Nordic Oak Lounge Chair',
+        aria: 'Rated 4.5 out of 5 stars',
+        summary: '4.5 / 5 (4.3 avg • 3 reviews)',
+      },
+      {
+        name: 'Walnut Minimalist Coffee Table',
+        aria: 'Rated 3.5 out of 5 stars',
+        summary: '3.5 / 5 (3.7 avg • 3 reviews)',
+      },
+      {
+        name: 'Burma Teak Open Bookshelf',
+        aria: 'Rated 5 out of 5 stars',
+        summary: '5.0 / 5 (5.0 avg • 2 reviews)',
+      },
+      {
+        name: 'Cane & Ashwood Sideboard',
+        aria: 'Rated 4 out of 5 stars',
+        summary: '4.0 / 5 (4.0 avg • 3 reviews)',
+      },
+      {
+        name: 'Sheesham Platform Bedside Table',
+        aria: 'Rated 3 out of 5 stars',
+        summary: '3.0 / 5 (3.0 avg • 2 reviews)',
+      },
+      {
+        name: 'Bentwood Brass Floor Lamp',
+        aria: 'Rated 2.5 out of 5 stars',
+        summary: '2.5 / 5 (2.3 avg • 3 reviews)',
+      },
     ]
 
     expect(screen.getAllByRole('article')).toHaveLength(6)
 
-    expectedCatalog.forEach(({ name, aria }) => {
+    expectedCatalog.forEach(({ name, aria, summary }) => {
       const card = screen.getByRole('article', { name })
       expect(within(card).getByRole('img', { name: aria })).toBeInTheDocument()
+      expect(card).toHaveTextContent(summary)
     })
   })
 })

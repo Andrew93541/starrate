@@ -217,7 +217,7 @@ function ProductCard({ product, isSelected = false, onSelectProduct }) {
           <StarRating value={safeAverage} readOnly />
           <span className="product-card__average-text">
             <strong>{roundedHalfStar}</strong> / 5 ({safeAverage.toFixed(1)} avg •{' '}
-            {safeReviewCount} reviews)
+            {safeReviewCount} {safeReviewCount === 1 ? 'review' : 'reviews'})
           </span>
         </div>
 

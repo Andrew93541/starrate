@@ -2,6 +2,16 @@
 
 All notable changes to the **STARRATE (Case Study No. 57)** project are documented in this file.
 
+## [1.3.0] — Persistent Stored Reviews & Real Review Counts/Averages (2026-12-16)
+
+### Added
+- Created `src/utils/reviewsStorage.js` implementing safe `localStorage` read/write/reset (`starrate_reviews_v1`) with JSON schema validation and real `calculateReviewStats` (`reviewCount` and `averageRating`).
+- Added **Reset Saved Reviews** button and real stored count/average summary inside `ProductReviewsList`.
+
+### Changed
+- Removed placeholder hardcoded `reviewCount` and `averageRating` values from `src/data/products.js`; all 6 `ProductCard`s now display real review counts (`reviews.length`) and real averages computed directly from their stored reviews.
+- Updated `src/test/App.test.jsx`, `src/test/ReactFiberInspection.test.jsx`, and `src/test/setup.js` to verify `localStorage` persistence across reloads, corrupted-JSON fallback, and real count/average updates.
+
 ## [1.2.0] — Expanded 6-Product Furniture Catalog (2026-12-16)
 
 ### Added

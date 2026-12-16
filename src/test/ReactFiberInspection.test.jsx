@@ -52,17 +52,13 @@ describe('React Fiber Props & Hook State Verification (DevTools Equivalent)', ()
       return { readOnlyFibers, interactiveFiber, formFiber }
     }
 
-    // 1. Initial tree: 6 read-only ProductCard StarRatings + 2 read-only Customer Review StarRatings + 1 interactive StarRating in ReviewForm
+    // 1. Initial tree: 6 read-only ProductCard StarRatings + 3 read-only Chair Review StarRatings + 1 interactive StarRating in ReviewForm
     let snap = getSnapshot()
-    expect(snap.readOnlyFibers).toHaveLength(8)
-    expect(snap.readOnlyFibers[0].memoizedProps).toMatchObject({
-      value: 4.4,
-      readOnly: true,
-    })
-    expect(snap.readOnlyFibers[1].memoizedProps).toMatchObject({
-      value: 3.6,
-      readOnly: true,
-    })
+    expect(snap.readOnlyFibers).toHaveLength(9)
+    expect(snap.readOnlyFibers[0].memoizedProps.readOnly).toBe(true)
+    expect(snap.readOnlyFibers[0].memoizedProps.value).toBeCloseTo(13 / 3, 4)
+    expect(snap.readOnlyFibers[1].memoizedProps.readOnly).toBe(true)
+    expect(snap.readOnlyFibers[1].memoizedProps.value).toBeCloseTo(11 / 3, 4)
     expect(snap.interactiveFiber.memoizedProps.value).toBe(0)
     expect(typeof snap.interactiveFiber.memoizedProps.onChange).toBe('function')
     expect(extractStateHooks(snap.interactiveFiber)).toEqual([0]) // [hoverValue = 0]
@@ -97,8 +93,8 @@ describe('React Fiber Props & Hook State Verification (DevTools Equivalent)', ()
     expect(extractStateHooks(snap.formFiber)[0]).toBe(0)
     expect(snap.interactiveFiber.memoizedProps.value).toBe(0)
     expect(extractStateHooks(snap.interactiveFiber)).toEqual([0])
-    // ProductCard read-only StarRatings never changed
-    expect(snap.readOnlyFibers[0].memoizedProps.value).toBe(4.4)
-    expect(snap.readOnlyFibers[1].memoizedProps.value).toBe(3.6)
+    // ProductCard read-only StarRatings never changed during unsubmitted draft interactions
+    expect(snap.readOnlyFibers[0].memoizedProps.value).toBeCloseTo(13 / 3, 4)
+    expect(snap.readOnlyFibers[1].memoizedProps.value).toBeCloseTo(11 / 3, 4)
   })
 })

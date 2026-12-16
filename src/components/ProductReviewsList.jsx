@@ -1,3 +1,4 @@
+import { calculateReviewStats } from '../utils/reviewsStorage'
 import StarRating from './StarRating'
 import './ProductReviewsList.css'
 
@@ -5,9 +6,12 @@ function ProductReviewsList({
   products,
   selectedProduct,
   reviewsByProduct,
+  hasCustomReviews = false,
   onSelectProduct,
+  onResetReviews,
 }) {
   const activeReviews = reviewsByProduct[selectedProduct.id] || []
+  const { reviewCount, averageRating } = calculateReviewStats(activeReviews)
 
   return (
     <section
@@ -15,11 +19,34 @@ function ProductReviewsList({
       aria-labelledby="customer-reviews-heading"
     >
       <div className="customer-reviews__header">
-        <div>
-          <span className="customer-reviews__eyebrow">Card Review Feed</span>
-          <h2 id="customer-reviews-heading" className="customer-reviews__title">
-            Customer Reviews for {selectedProduct.name}
-          </h2>
+        <div className="customer-reviews__title-row">
+          <div>
+            <span className="customer-reviews__eyebrow">
+              Stored Card Review Feed
+            </span>
+            <h2
+              id="customer-reviews-heading"
+              className="customer-reviews__title"
+            >
+              Customer Reviews for {selectedProduct.name}
+            </h2>
+            <p className="customer-reviews__summary" data-testid="active-review-summary">
+              Showing <strong>{reviewCount}</strong>{' '}
+              {reviewCount === 1 ? 'review' : 'reviews'} •{' '}
+              <strong>{averageRating.toFixed(1)}</strong> real average rating
+              (saved automatically in browser storage)
+            </p>
+          </div>
+
+          {hasCustomReviews && typeof onResetReviews === 'function' && (
+            <button
+              type="button"
+              className="customer-reviews__reset-btn"
+              onClick={onResetReviews}
+            >
+              Reset Saved Reviews
+            </button>
+          )}
         </div>
 
         <div
@@ -74,7 +101,7 @@ function ProductReviewsList({
                   <div className="review-item__author-group">
                     <span className="review-item__author">{review.author}</span>
                     {review.isNew && (
-                      <span className="review-item__new-badge">New Review</span>
+                      <span className="review-item__new-badge">Saved Review</span>
                     )}
                   </div>
                   <span className="review-item__date">{review.dateLabel}</span>

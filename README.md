@@ -39,6 +39,8 @@ starrate/
     ├── App.css                       # Responsive mobile, tablet & desktop showroom layout
     ├── data/
     │   └── products.js               # Static 6-product furniture catalog & seeded reviews
+    ├── utils/
+    │   └── reviewsStorage.js         # Safe localStorage persistence & live review stats
     ├── components/
     │   ├── StarRating.jsx            # Reusable interactive & read-only half-star component
     │   ├── StarRating.css            # Star fill, preview, hover, focus-visible & selected styles
@@ -86,7 +88,7 @@ flowchart TD
 ### Key Architectural Principles
 - **Single Source of Truth:** Every piece of mutable data lives in exactly one component. `ReviewForm` owns the selected `rating`; `StarRating` owns only transient `hoverValue`.
 - **Controlled Component Pattern:** `StarRating` receives `value` and `onChange` from `ReviewForm`, behaving just like a controlled `<input>` element.
-- **State Isolation:** Changing or submitting a rating inside `ReviewForm` never mutates the read-only `averageRating` values displayed on `ProductCard`s.
+- **Draft State Isolation & Real Stored Averages:** Hovering or clicking draft stars inside `ReviewForm` never mutates `ProductCard` ratings; only a confirmed review submission saves to `localStorage` and recalculates that card's real review count and average rating.
 - **Zero External Asset Fragility:** All furniture illustrations and star icons (including exact `0.5` left-half polygons) are rendered with deterministic inline SVGs.
 
 ---
@@ -95,7 +97,7 @@ flowchart TD
 
 ### `App` (`src/App.jsx`)
 - Renders the **STARRATE** header, the six-item furniture catalog grid, the per-card `ProductReviewsList` feed, the `ReviewForm` panel, and the footer.
-- Holds `selectedProductId` and `reviewsByProduct` (`useState`) so clicking *"Review This Item"* or a review filter tab switches both `ReviewForm` and the displayed customer reviews, and submitting a review prepends it to that card's review list for the active session.
+- Holds `selectedProductId` and `reviewsByProduct` (`useState`, hydrated from `localStorage` via `reviewsStorage.js`), derives real `reviewCount` and `averageRating` directly from each product's stored reviews list, and supports one-click reset back to initial demo reviews.
 
 ### `StarRating` (`src/components/StarRating.jsx`)
 - **Accepted Props:**
@@ -271,7 +273,7 @@ npm run test:watch
 1. **Show Reusability on Load (30s):** Point to the **STARRATE** showroom page. Highlight the two furniture cards (*Nordic Oak Lounge Chair* with raw `4.4 → 4.5` stars and *Walnut Minimalist Coffee Table* with raw `3.6 → 3.5` stars). Click the product card stars to show they are `readOnly` and cannot be modified.
 2. **Demonstrate Local Hover vs. Lifted Selection (45s):** Open **React DevTools → Components**. Hover across stars 1 to 5 in `ReviewForm`: show that `StarRating`'s local `hoverValue` hook updates while `ReviewForm`'s `rating` stays `0` and text still reads `"No rating selected"`. Move the mouse away to show it restores `0`.
 3. **Select & Clear Rating + Keyboard Support (45s):** Click Star 4 (`"4 out of 5"` appears; `ReviewForm` state becomes `4`). Click Star 4 a second time to show it clears back to `"No rating selected"`. Press `Tab` to focus `"Rate 5 out of 5"` (showing the `:focus-visible` ring and `aria-label`) and press `Enter` to select `5 out of 5`.
-4. **Demonstrate 20-Character Validation & Submission (45s):** Show that **Submit Review** is still disabled. Type a 15-character comment (`"Nice oak chair."`)—button stays disabled (`"5 more characters needed"`). Expand to `"Solid white oak frame and supportive cushions!"` (`>= 20` characters)—button enables. Click **Submit Review**: point out the green confirmation card, the reset form, and that both catalog product card averages (`4.5` and `3.5`) remain untouched.
+4. **Demonstrate 20-Character Validation & Persistent Submission (45s):** Show that **Submit Review** is still disabled. Type a 15-character comment (`"Nice oak chair."`)—button stays disabled (`"5 more characters needed"`). Expand to `"Solid white oak frame and supportive cushions!"` (`>= 20` characters)—button enables. Click **Submit Review**: point out the green confirmation card, the new saved entry in **Customer Reviews**, the card's real review count incrementing (`3 reviews → 4 reviews`), and refresh the browser to show `localStorage` persistence.
 5. **Run Test Suite (15s):** Run `npm test` in the terminal to show all **32 automated tests** passing in ~1.5 seconds.
 
 ---

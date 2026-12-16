@@ -5,8 +5,6 @@ export const PRODUCTS = [
     category: 'Living Room Seating',
     material: 'Solid White Oak & Oat Bouclé',
     price: '₹18,490',
-    averageRating: 4.4,
-    reviewCount: 128,
     illustration: 'chair',
     description:
       'Ergonomic sculpted backrest in kiln-dried white oak paired with high-resilience woven bouclé cushions.',
@@ -31,6 +29,16 @@ export const PRODUCTS = [
           'Sturdy joinery and plush bouclé fabric. Cushion starts firm for the first few days before settling nicely.',
         isNew: false,
       },
+      {
+        id: 'chair-rev-3',
+        author: 'Divya Iyer',
+        dateLabel: 'Verified Buyer • 2 months ago',
+        rating: 4,
+        maxStars: 5,
+        comment:
+          'Elegant mid-century silhouette and smooth hand-sanded armrests. Worth every rupee for a reading corner.',
+        isNew: false,
+      },
     ],
   },
   {
@@ -39,8 +47,6 @@ export const PRODUCTS = [
     category: 'Center Tables',
     material: 'American Black Walnut • Matte Oil',
     price: '₹14,250',
-    averageRating: 3.6,
-    reviewCount: 84,
     illustration: 'table',
     description:
       'Beveled solid walnut tabletop with mortise-and-tenon tapered legs and a lower magazine shelf.',
@@ -57,6 +63,16 @@ export const PRODUCTS = [
       },
       {
         id: 'table-rev-2',
+        author: 'Sameer Kulkarni',
+        dateLabel: 'Verified Buyer • 1 month ago',
+        rating: 4,
+        maxStars: 5,
+        comment:
+          'Mortise-and-tenon legs locked in tightly in ten minutes with zero rattle on our tile floor.',
+        isNew: false,
+      },
+      {
+        id: 'table-rev-3',
         author: 'Vikram Desai',
         dateLabel: 'Verified Buyer • 2 months ago',
         rating: 3,
@@ -73,8 +89,6 @@ export const PRODUCTS = [
     category: 'Shelving & Storage',
     material: 'Seasoned Burma Teak • Brass Dowels',
     price: '₹22,900',
-    averageRating: 4.8,
-    reviewCount: 64,
     illustration: 'bookshelf',
     description:
       'Four-tier open architectural shelving crafted from reclaimed Burma teak with solid brushed-brass cross pins.',
@@ -107,8 +121,6 @@ export const PRODUCTS = [
     category: 'Dining & Credenzas',
     material: 'European Ash & Handwoven Rattan Cane',
     price: '₹26,400',
-    averageRating: 4.1,
-    reviewCount: 47,
     illustration: 'sideboard',
     description:
       'Low-profile dining credenza featuring breathable handwoven cane sliding doors and soft-close cutlery drawers.',
@@ -117,7 +129,7 @@ export const PRODUCTS = [
         id: 'sideboard-rev-1',
         author: 'Kavita Kulkarni',
         dateLabel: 'Verified Buyer • 2 weeks ago',
-        rating: 4,
+        rating: 5,
         maxStars: 5,
         comment:
           'Spacious interior compartments for dinnerware and the woven rattan panels add warmth to our dining wall.',
@@ -133,6 +145,16 @@ export const PRODUCTS = [
           'Clean Scandinavian proportions and smooth sliding tracks; took two people around forty minutes to unbox and level.',
         isNew: false,
       },
+      {
+        id: 'sideboard-rev-3',
+        author: 'Pooja Sethi',
+        dateLabel: 'Verified Buyer • 2 months ago',
+        rating: 3,
+        maxStars: 5,
+        comment:
+          'Ash wood frame is gorgeous, though the cane weave color is slightly lighter than our walnut dining chairs.',
+        isNew: false,
+      },
     ],
   },
   {
@@ -141,8 +163,6 @@ export const PRODUCTS = [
     category: 'Bedroom Essentials',
     material: 'Indian Rosewood (Sheesham) • Wax Polish',
     price: '₹8,750',
-    averageRating: 2.9,
-    reviewCount: 39,
     illustration: 'nightstand',
     description:
       'Compact floating-drawer nightstand with rear cable-routing notch and an open cubby for bedtime reading.',
@@ -175,8 +195,6 @@ export const PRODUCTS = [
     category: 'Ambient Lighting',
     material: 'Steam-Bent Beechwood & Linen Drum Shade',
     price: '₹11,600',
-    averageRating: 2.4,
-    reviewCount: 26,
     illustration: 'lamp',
     description:
       'Sculptural tripod floor lamp combining steam-bent beech legs, antique brass hardware, and a warm oatmeal linen shade.',
@@ -199,6 +217,16 @@ export const PRODUCTS = [
         maxStars: 5,
         comment:
           'Lovely beechwood finish, but a warm LED bulb is not included in the package and the foot switch cord is short.',
+        isNew: false,
+      },
+      {
+        id: 'lamp-rev-3',
+        author: 'Harshvardhan Gill',
+        dateLabel: 'Verified Buyer • 2 months ago',
+        rating: 2,
+        maxStars: 5,
+        comment:
+          'Looks artistic in the living room, yet tightening the brass collar straight required patience during setup.',
         isNew: false,
       },
     ],
