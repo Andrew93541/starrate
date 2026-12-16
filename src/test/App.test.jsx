@@ -192,4 +192,24 @@ describe('App integration: ProductCards and ReviewForm', () => {
       'Heirloom oak craftsmanship that fits our reading corner wonderfully!'
     )
   })
+
+  it('renders all 6 showroom furniture products with accurate nearest-half-star read-only ratings', () => {
+    render(<App />)
+
+    const expectedCatalog = [
+      { name: 'Nordic Oak Lounge Chair', aria: 'Rated 4.5 out of 5 stars' },
+      { name: 'Walnut Minimalist Coffee Table', aria: 'Rated 3.5 out of 5 stars' },
+      { name: 'Burma Teak Open Bookshelf', aria: 'Rated 5 out of 5 stars' },
+      { name: 'Cane & Ashwood Sideboard', aria: 'Rated 4 out of 5 stars' },
+      { name: 'Sheesham Platform Bedside Table', aria: 'Rated 3 out of 5 stars' },
+      { name: 'Bentwood Brass Floor Lamp', aria: 'Rated 2.5 out of 5 stars' },
+    ]
+
+    expect(screen.getAllByRole('article')).toHaveLength(6)
+
+    expectedCatalog.forEach(({ name, aria }) => {
+      const card = screen.getByRole('article', { name })
+      expect(within(card).getByRole('img', { name: aria })).toBeInTheDocument()
+    })
+  })
 })

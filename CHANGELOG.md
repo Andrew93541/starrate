@@ -2,6 +2,13 @@
 
 All notable changes to the **STARRATE (Case Study No. 57)** project are documented in this file.
 
+## [1.2.0] — Expanded 6-Product Furniture Catalog (2026-12-16)
+
+### Added
+- Expanded `src/data/products.js` with 4 new artisan furniture products (*Burma Teak Open Bookshelf* `4.8 -> 5.0`, *Cane & Ashwood Sideboard* `4.1 -> 4.0`, *Sheesham Platform Bedside Table* `2.9 -> 3.0`, and *Bentwood Brass Floor Lamp* `2.4 -> 2.5`) and 2 seeded verified customer reviews per item.
+- Added 4 custom inline SVG furniture illustrations (`bookshelf`, `sideboard`, `nightstand`, `lamp`) in `src/components/ProductCard.jsx`.
+- Added 6-product nearest-half-star catalog verification in `src/test/App.test.jsx` (32 total passing tests).
+
 ## [1.1.0] — Per-Card Customer Reviews Feed (2026-12-16)
 
 ### Added

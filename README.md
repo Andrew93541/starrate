@@ -38,7 +38,7 @@ starrate/
     ├── App.jsx                       # Top-level page layout & product selection state
     ├── App.css                       # Responsive mobile, tablet & desktop showroom layout
     ├── data/
-    │   └── products.js               # Static furniture catalog (4.4 and 3.6 averages)
+    │   └── products.js               # Static 6-product furniture catalog & seeded reviews
     ├── components/
     │   ├── StarRating.jsx            # Reusable interactive & read-only half-star component
     │   ├── StarRating.css            # Star fill, preview, hover, focus-visible & selected styles
@@ -52,7 +52,7 @@ starrate/
         ├── setup.js                  # Registers @testing-library/jest-dom and DOM cleanup
         ├── StarRating.test.jsx       # 13 unit & component tests for StarRating
         ├── ReviewForm.test.jsx       # 4 state-lifting & form-validation tests
-        ├── App.test.jsx              # 5 catalog integration, review feed & isolation tests
+        ├── App.test.jsx              # 6 catalog integration, review feed & isolation tests
         ├── Stage7EdgeCases.test.jsx  # 8 end-to-end 12-scenario & boundary/XSS tests
         └── ReactFiberInspection.test.jsx # 1 live React 19 Fiber props & hooks check
 ```
@@ -94,7 +94,7 @@ flowchart TD
 ## 4. Component Responsibility Breakdown
 
 ### `App` (`src/App.jsx`)
-- Renders the **STARRATE** header, the two-item furniture catalog grid, the per-card `ProductReviewsList` feed, the `ReviewForm` panel, and the footer.
+- Renders the **STARRATE** header, the six-item furniture catalog grid, the per-card `ProductReviewsList` feed, the `ReviewForm` panel, and the footer.
 - Holds `selectedProductId` and `reviewsByProduct` (`useState`) so clicking *"Review This Item"* or a review filter tab switches both `ReviewForm` and the displayed customer reviews, and submitting a review prepends it to that card's review list for the active session.
 
 ### `StarRating` (`src/components/StarRating.jsx`)
@@ -120,7 +120,7 @@ flowchart TD
 - Displays a `Submitted review confirmation` section after valid submission and resets `rating` and `comment`.
 
 ### `ProductCard` (`src/components/ProductCard.jsx`)
-- Displays furniture category, inline SVG artwork, title, price, wood/fabric details, review count, and a read-only `<StarRating value={product.averageRating} readOnly />` (`4.4 → 4.5` stars and `3.6 → 3.5` stars).
+- Displays furniture category, custom inline SVG artwork (`chair`, `table`, `bookshelf`, `sideboard`, `nightstand`, `lamp`), title, price, wood/fabric details, review count, and a read-only `<StarRating value={product.averageRating} readOnly />` across six distinct raw averages (`4.8 → 5.0`, `4.4 → 4.5`, `4.1 → 4.0`, `3.6 → 3.5`, `2.9 → 3.0`, and `2.4 → 2.5` stars).
 
 ---
 
@@ -257,10 +257,10 @@ npm test
 npm run test:watch
 ```
 
-### Automated Test Suites (31 Tests Across 5 Files)
+### Automated Test Suites (32 Tests Across 5 Files)
 - **`src/test/StarRating.test.jsx` (13 tests):** Default props, controlled `value` ownership, local hover preview & mouse-leave restore, click selection, clear-on-second-click, keyboard `Tab`/`Enter`/`Space`, read-only lock, 5 half-star rounding cases, custom `max`, and invalid prop clamping.
 - **`src/test/ReviewForm.test.jsx` (4 tests):** Initial disabled state, lifted state synchronization, 20-character trimmed comment validation, submit gating, and confirmation card + reset.
-- **`src/test/App.test.jsx` (5 tests):** Header & two furniture cards (`4.5` and `3.5` half-stars), non-interactive read-only cards, strict state isolation from `ReviewForm`, switching reviewed furniture items, and per-card customer review feed persistence.
+- **`src/test/App.test.jsx` (6 tests):** Header & 6 furniture cards (`5.0`, `4.5`, `4.0`, `3.5`, `3.0`, and `2.5` read-only averages), non-interactive read-only cards, strict state isolation from `ReviewForm`, switching reviewed furniture items, and per-card customer review feed persistence.
 - **`src/test/Stage7EdgeCases.test.jsx` (8 tests):** End-to-end verification of all 12 mandatory scenarios, programmatic `submit` blocking when invalid, malformed prop resilience (`NaN`, `null`, `Infinity`, strings), and XSS/HTML escaping in submitted comments.
 - **`src/test/ReactFiberInspection.test.jsx` (1 test):** Walks the committed React 19 Fiber tree (`fiberRoot.current`) to verify live `memoizedProps` and `useState` hook values across hover, mouse-leave, click, and second-click clear.
 
@@ -272,7 +272,7 @@ npm run test:watch
 2. **Demonstrate Local Hover vs. Lifted Selection (45s):** Open **React DevTools → Components**. Hover across stars 1 to 5 in `ReviewForm`: show that `StarRating`'s local `hoverValue` hook updates while `ReviewForm`'s `rating` stays `0` and text still reads `"No rating selected"`. Move the mouse away to show it restores `0`.
 3. **Select & Clear Rating + Keyboard Support (45s):** Click Star 4 (`"4 out of 5"` appears; `ReviewForm` state becomes `4`). Click Star 4 a second time to show it clears back to `"No rating selected"`. Press `Tab` to focus `"Rate 5 out of 5"` (showing the `:focus-visible` ring and `aria-label`) and press `Enter` to select `5 out of 5`.
 4. **Demonstrate 20-Character Validation & Submission (45s):** Show that **Submit Review** is still disabled. Type a 15-character comment (`"Nice oak chair."`)—button stays disabled (`"5 more characters needed"`). Expand to `"Solid white oak frame and supportive cushions!"` (`>= 20` characters)—button enables. Click **Submit Review**: point out the green confirmation card, the reset form, and that both catalog product card averages (`4.5` and `3.5`) remain untouched.
-5. **Run Test Suite (15s):** Run `npm test` in the terminal to show all **31 automated tests** passing in ~1.5 seconds.
+5. **Run Test Suite (15s):** Run `npm test` in the terminal to show all **32 automated tests** passing in ~1.5 seconds.
 
 ---
 

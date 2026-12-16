@@ -67,4 +67,140 @@ export const PRODUCTS = [
       },
     ],
   },
+  {
+    id: 'burma-teak-bookshelf',
+    name: 'Burma Teak Open Bookshelf',
+    category: 'Shelving & Storage',
+    material: 'Seasoned Burma Teak • Brass Dowels',
+    price: '₹22,900',
+    averageRating: 4.8,
+    reviewCount: 64,
+    illustration: 'bookshelf',
+    description:
+      'Four-tier open architectural shelving crafted from reclaimed Burma teak with solid brushed-brass cross pins.',
+    initialReviews: [
+      {
+        id: 'shelf-rev-1',
+        author: 'Meera Krishnan',
+        dateLabel: 'Verified Buyer • 1 week ago',
+        rating: 5,
+        maxStars: 5,
+        comment:
+          'Holds heavy art hardcovers without the slightest flex, and the brass dowel accents look museum-grade.',
+        isNew: false,
+      },
+      {
+        id: 'shelf-rev-2',
+        author: 'Siddharth Rao',
+        dateLabel: 'Verified Buyer • 1 month ago',
+        rating: 5,
+        maxStars: 5,
+        comment:
+          'Zero wobble on hardwood floors and pre-fitted wall-anchor brackets were thoughtfully included in the box.',
+        isNew: false,
+      },
+    ],
+  },
+  {
+    id: 'cane-ashwood-sideboard',
+    name: 'Cane & Ashwood Sideboard',
+    category: 'Dining & Credenzas',
+    material: 'European Ash & Handwoven Rattan Cane',
+    price: '₹26,400',
+    averageRating: 4.1,
+    reviewCount: 47,
+    illustration: 'sideboard',
+    description:
+      'Low-profile dining credenza featuring breathable handwoven cane sliding doors and soft-close cutlery drawers.',
+    initialReviews: [
+      {
+        id: 'sideboard-rev-1',
+        author: 'Kavita Kulkarni',
+        dateLabel: 'Verified Buyer • 2 weeks ago',
+        rating: 4,
+        maxStars: 5,
+        comment:
+          'Spacious interior compartments for dinnerware and the woven rattan panels add warmth to our dining wall.',
+        isNew: false,
+      },
+      {
+        id: 'sideboard-rev-2',
+        author: 'Arjun Malhotra',
+        dateLabel: 'Verified Buyer • 6 weeks ago',
+        rating: 4,
+        maxStars: 5,
+        comment:
+          'Clean Scandinavian proportions and smooth sliding tracks; took two people around forty minutes to unbox and level.',
+        isNew: false,
+      },
+    ],
+  },
+  {
+    id: 'sheesham-bedside-table',
+    name: 'Sheesham Platform Bedside Table',
+    category: 'Bedroom Essentials',
+    material: 'Indian Rosewood (Sheesham) • Wax Polish',
+    price: '₹8,750',
+    averageRating: 2.9,
+    reviewCount: 39,
+    illustration: 'nightstand',
+    description:
+      'Compact floating-drawer nightstand with rear cable-routing notch and an open cubby for bedtime reading.',
+    initialReviews: [
+      {
+        id: 'nightstand-rev-1',
+        author: 'Neha Verma',
+        dateLabel: 'Verified Buyer • 3 weeks ago',
+        rating: 3,
+        maxStars: 5,
+        comment:
+          'Rich sheesham grain and handy charging cable cutout, though the drawer runner felt slightly stiff at first.',
+        isNew: false,
+      },
+      {
+        id: 'nightstand-rev-2',
+        author: 'Deepak Joshi',
+        dateLabel: 'Verified Buyer • 2 months ago',
+        rating: 3,
+        maxStars: 5,
+        comment:
+          'Solid wood build for the price point, but check dimensions carefully because it sits low beside tall mattresses.',
+        isNew: false,
+      },
+    ],
+  },
+  {
+    id: 'bentwood-brass-lamp',
+    name: 'Bentwood Brass Floor Lamp',
+    category: 'Ambient Lighting',
+    material: 'Steam-Bent Beechwood & Linen Drum Shade',
+    price: '₹11,600',
+    averageRating: 2.4,
+    reviewCount: 26,
+    illustration: 'lamp',
+    description:
+      'Sculptural tripod floor lamp combining steam-bent beech legs, antique brass hardware, and a warm oatmeal linen shade.',
+    initialReviews: [
+      {
+        id: 'lamp-rev-1',
+        author: 'Tanvi Banerjee',
+        dateLabel: 'Verified Buyer • 10 days ago',
+        rating: 3,
+        maxStars: 5,
+        comment:
+          'Warm ambient glow through the linen shade, though the tripod footprint needs a wider corner than expected.',
+        isNew: false,
+      },
+      {
+        id: 'lamp-rev-2',
+        author: 'Karan Kapoor',
+        dateLabel: 'Verified Buyer • 5 weeks ago',
+        rating: 2,
+        maxStars: 5,
+        comment:
+          'Lovely beechwood finish, but a warm LED bulb is not included in the package and the foot switch cord is short.',
+        isNew: false,
+      },
+    ],
+  },
 ]
