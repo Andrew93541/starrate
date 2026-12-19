@@ -175,13 +175,13 @@ function FurnitureIllustration({ type }) {
 function ProductCard({ product, isSelected = false, onSelectProduct }) {
   const safeAverage =
     typeof product?.averageRating === 'number' &&
-    Number.isFinite(product.averageRating)
+      Number.isFinite(product.averageRating)
       ? Math.min(Math.max(product.averageRating, 0), 5)
       : 0
   const safeReviewCount =
     typeof product?.reviewCount === 'number' &&
-    Number.isFinite(product.reviewCount) &&
-    product.reviewCount >= 0
+      Number.isFinite(product.reviewCount) &&
+      product.reviewCount >= 0
       ? Math.floor(product.reviewCount)
       : 0
   const roundedHalfStar = (Math.round(safeAverage * 2) / 2).toFixed(1)

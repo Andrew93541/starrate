@@ -5,7 +5,7 @@ export const PRODUCTS = [
     category: 'Living Room Seating',
     material: 'Solid White Oak & Oat Bouclé',
     price: '₹18,490',
-    illustration: 'chair',
+    illustration: 'tabel',
     description:
       'Ergonomic sculpted backrest in kiln-dried white oak paired with high-resilience woven bouclé cushions.',
     initialReviews: [
